@@ -1,8 +1,9 @@
+from uuid import UUID
 from pydantic import BaseModel, Field, model_validator
 
 
 class Product(BaseModel):
-    id: int = Field(alias="_id")
+    id: UUID
     name: str = Field(alias="name", max_length=100)
     description: str
     quantity: int = Field(alias="quantity", ge=0)
