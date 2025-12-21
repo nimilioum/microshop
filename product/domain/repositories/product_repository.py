@@ -1,6 +1,6 @@
 from abc import ABC, abstractmethod
-from lib.repository import IRepository
-from product.domain import Product
+from microshop_lib.repository import IRepository
+from domain.models import Product
 
 class IProductRepository(IRepository, ABC):
 
