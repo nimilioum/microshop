@@ -5,17 +5,17 @@ from product.domain import Product
 class IProductRepository(IRepository, ABC):
 
     @abstractmethod
-    def create(self, product: Product) -> None:
+    async def create(self, product: Product) -> None:
         pass
 
     @abstractmethod
-    def update(self, product: Product) -> None:
+    async def update(self, product: Product) -> None:
         pass
 
     @abstractmethod
-    def get(self, id: int) -> Product:
+    async def get(self, id: int) -> Product:
         pass
 
     @abstractmethod
-    def delete(self, product: Product) -> None:
+    async def delete(self, product: Product) -> None:
         pass
