@@ -1,9 +1,8 @@
-from uuid import UUID
-from pydantic import BaseModel, Field, model_validator
+from pydantic import Field, model_validator
+from microshop_lib.domain import BaseDomainModel
 
 
-class Product(BaseModel):
-    id: UUID | None = None
+class Product(BaseDomainModel):
     name: str = Field(max_length=100)
     description: str = Field(max_length=500)
     quantity: int = Field(ge=0)
