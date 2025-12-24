@@ -13,9 +13,9 @@ class IProductRepository(IRepository, ABC):
         pass
 
     @abstractmethod
-    async def get(self, id: int) -> Product:
+    async def get(self, product_id: int) -> Product | None:
         pass
 
     @abstractmethod
-    async def delete(self, product: Product) -> None:
+    async def delete(self, product_id: int) -> None:
         pass
