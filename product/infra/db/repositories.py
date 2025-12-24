@@ -1,0 +1,34 @@
+from domain.models import Product
+from domain.repositories import IProductRepository
+from sqlmodel import Session, select
+from microshop_lib.errors import ObjectChangedError, ObjectNotFoundError
+
+
+class ProductRepository(IProductRepository):
+
+    async def create(self, product: Product) -> None:
+        self.session.add(product)
+        self.session.commit()
+
+    async def update(self, product: Product) -> None:
+        statement = select(Product).where(Product.id == product.id, Product.updated_at == product.updated_at)
+        product_old = self.session.exec(statement).first()
+        if product_old is None:
+            raise ObjectChangedError("Product has already been changed")
+        self.session.add(product)
+        self.session.commit()
+
+    async def get(self, product_id: int) -> Product | None:
+        return self.session.get(Product, id)
+
+    async def delete(self, product_id: int) -> None:
+        product = self.get(product_id)
+        if product is None:
+            raise ObjectNotFoundError("Product not found")
+
+        self.session.delete(product)
+        self.session.commit()
+
+    def __init__(self, session: Session):
+        self.session = session
+
