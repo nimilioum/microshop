@@ -7,10 +7,10 @@ class ProductService:
     def __init__(self, repo: IProductRepository):
         self.repo = repo
 
-    async def create_product(self, product: Product) -> None:
+    async def create_product(self, product: Product) -> Product:
         await self.repo.create(product)
 
-    async def update_product(self, product: Product) -> None:
+    async def update_product(self, product: Product) -> Product:
         await self.repo.update(product)
 
     async def delete_product(self, product: Product) -> None:
