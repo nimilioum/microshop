@@ -2,6 +2,7 @@ from domain.models import Product
 from domain.repositories import IProductRepository
 from sqlmodel import Session, select
 from microshop_lib.errors import ObjectChangedError, ObjectNotFoundError
+from microshop_lib.db import DBSession
 
 
 class ProductRepository(IProductRepository):
@@ -39,4 +40,11 @@ class ProductRepository(IProductRepository):
 
         self.session.delete(product)
         self.session.commit()
+
+
+class ProductRepositoryFactory:
+    @staticmethod
+    def create() -> ProductRepository:
+        session = DBSession()
+        return ProductRepository(session.get_session())
 
