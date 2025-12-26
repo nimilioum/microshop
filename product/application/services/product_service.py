@@ -1,5 +1,7 @@
 from domain import Product, IProductRepository
 from domain.services import ProductService
+from fastapi import Depends
+from infra.db.repositories import ProductRepositoryFactory
 
 class ProductApplicationService:
 
