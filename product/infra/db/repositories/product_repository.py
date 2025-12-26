@@ -6,11 +6,16 @@ from microshop_lib.errors import ObjectChangedError, ObjectNotFoundError
 
 class ProductRepository(IProductRepository):
 
-    async def create(self, product: Product) -> None:
+    def __init__(self, session: Session):
+        self.session = session
+
+    async def create(self, product: Product) -> Product:
         self.session.add(product)
         self.session.commit()
 
-    async def update(self, product: Product) -> None:
+        return product
+
+    async def update(self, product: Product) -> Product:
         statement = select(Product).where(Product.id == product.id, Product.updated_at == product.updated_at)
         product_old = self.session.exec(statement).first()
         if product_old is None:
@@ -18,8 +23,14 @@ class ProductRepository(IProductRepository):
         self.session.add(product)
         self.session.commit()
 
-    async def get(self, product_id: int) -> Product | None:
-        return self.session.get(Product, id)
+        return product
+
+    async def get(self, product_id: int) -> Product:
+        product = self.session.get(Product, id)
+        if product is None:
+            raise ObjectNotFoundError("Product not found")
+
+        return product
 
     async def delete(self, product_id: int) -> None:
         product = self.get(product_id)
@@ -28,7 +39,4 @@ class ProductRepository(IProductRepository):
 
         self.session.delete(product)
         self.session.commit()
-
-    def __init__(self, session: Session):
-        self.session = session
 
