@@ -15,4 +15,4 @@ class DBSession:
         self.engine = create_engine(get_db_url())
 
     def get_session(self) -> Session:
-        return Session(get_engine())
+        return Session(self.engine)

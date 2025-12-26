@@ -1,3 +1,5 @@
+from uuid import UUID
+
 from fastapi import APIRouter, Depends
 from fastapi_restful.cbv import cbv
 from starlette.status import HTTP_204_NO_CONTENT
@@ -9,8 +11,7 @@ def get_service() -> ProductApplicationService:
     return ProductApplicationService(ProductRepositoryFactory.create())
 
 product_router = APIRouter(
-    prefix="/",
-    dependencies=Depends(ProductApplicationService)
+    prefix="",
 )
 
 
@@ -19,7 +20,7 @@ class ProductRouter:
     service: ProductApplicationService = Depends(get_service)
 
     @product_router.get("/{id}", response_model=Product)
-    async def get_product_by_id(self, id: int):
+    async def get_product_by_id(self, id: UUID):
         return await self.service.get_product_by_id(id)
 
     @product_router.post("/", response_model=Product)
@@ -31,5 +32,5 @@ class ProductRouter:
         return await self.service.update_product(product)
 
     @product_router.delete("/{id}", response_model=None, status_code=HTTP_204_NO_CONTENT)
-    async def delete_product(self, id: int):
+    async def delete_product(self, id: UUID):
         return await self.service.delete_product(id)

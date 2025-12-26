@@ -5,6 +5,6 @@ from pydantic import BaseModel, Field
 
 
 class BaseDomainModel(BaseModel):
-    id: UUID | None
-    created_at: datetime | None
-    updated_at: datetime | None
+    id: UUID | None = Field(default=None)
+    created_at: datetime | None = Field(default=None)
+    updated_at: datetime | None = Field(default=None)

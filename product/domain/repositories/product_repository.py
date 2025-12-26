@@ -1,4 +1,6 @@
 from abc import ABC, abstractmethod
+from uuid import UUID
+
 from microshop_lib.repository import IRepository
 from domain.models import Product
 
@@ -13,9 +15,9 @@ class IProductRepository(IRepository, ABC):
         pass
 
     @abstractmethod
-    async def get(self, product_id: int) -> Product:
+    async def get(self, product_id: UUID) -> Product:
         pass
 
     @abstractmethod
-    async def delete(self, product_id: int) -> None:
+    async def delete(self, product_id: UUID) -> None:
         pass
