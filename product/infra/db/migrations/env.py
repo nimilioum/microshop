@@ -8,7 +8,7 @@ from alembic import context
 from dotenv import load_dotenv
 
 from microshop_lib.db import get_db_url
-from domain.models import Product
+from infra.db.models import ProductDB
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
