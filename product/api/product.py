@@ -1,25 +1,35 @@
 from fastapi import APIRouter, Depends
-from application.services import ProductApplicationService
+from fastapi_restful.cbv import cbv
 from starlette.status import HTTP_204_NO_CONTENT
-
+from application.services import ProductApplicationService
 from domain import Product
+from infra.db.repositories import ProductRepositoryFactory
 
-router = APIRouter(
+def get_service() -> ProductApplicationService:
+    return ProductApplicationService(ProductRepositoryFactory.create())
+
+product_router = APIRouter(
     prefix="/",
+    dependencies=Depends(ProductApplicationService)
 )
 
-@router.get("/{id}", response_model=Product)
-async def get_product_by_id(id:int, service: ProductApplicationService = Depends(ProductApplicationService)):
-    return service.get_product_by_id(id)
 
-@router.post("/", response_model=Product)
-async def create_product(product: Product, service: ProductApplicationService = Depends(ProductApplicationService)):
-    return service.create_product(product)
+@cbv(product_router)
+class ProductRouter:
+    service: ProductApplicationService = Depends(get_service)
 
-@router.put("/{id}", response_model=Product)
-async def update_product(product: Product, service: ProductApplicationService = Depends(ProductApplicationService)):
-    return service.update_product(product)
+    @product_router.get("/{id}", response_model=Product)
+    async def get_product_by_id(self, id: int):
+        return await self.service.get_product_by_id(id)
 
-@router.delete("/{id}", response_model=None, status_code=HTTP_204_NO_CONTENT)
-async def delete_product(id: int, service: ProductApplicationService = Depends(ProductApplicationService)):
-    return service.delete_product(id)
+    @product_router.post("/", response_model=Product)
+    async def create_product(self, product: Product):
+        return await self.service.create_product(product)
+
+    @product_router.put("/{id}", response_model=Product)
+    async def update_product(self, product: Product):
+        return await self.service.update_product(product)
+
+    @product_router.delete("/{id}", response_model=None, status_code=HTTP_204_NO_CONTENT)
+    async def delete_product(self, id: int):
+        return await self.service.delete_product(id)
