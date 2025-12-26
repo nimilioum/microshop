@@ -5,15 +5,15 @@ from domain.models import Product
 class IProductRepository(IRepository, ABC):
 
     @abstractmethod
-    async def create(self, product: Product) -> None:
+    async def create(self, product: Product) -> Product:
         pass
 
     @abstractmethod
-    async def update(self, product: Product) -> None:
+    async def update(self, product: Product) -> Product:
         pass
 
     @abstractmethod
-    async def get(self, product_id: int) -> Product | None:
+    async def get(self, product_id: int) -> Product:
         pass
 
     @abstractmethod
