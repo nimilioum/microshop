@@ -2,8 +2,6 @@ from uuid import UUID
 
 from domain import Product, IProductRepository
 from domain.services import ProductService
-from fastapi import Depends
-from infra.db.repositories import ProductRepositoryFactory
 
 class ProductApplicationService:
 
@@ -15,7 +13,6 @@ class ProductApplicationService:
 
     async def create_product(self, product: Product) -> Product:
         p = await self.service.create_product(product)
-        print(p)
         return p
 
     async def update_product(self, product: Product) -> Product:

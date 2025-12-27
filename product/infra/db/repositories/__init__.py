@@ -1,1 +1,2 @@
 from .product_repository import ProductRepositoryFactory
+from .category_repository import CategoryRepositoryFactory

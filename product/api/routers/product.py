@@ -6,6 +6,7 @@ from starlette.status import HTTP_204_NO_CONTENT
 from application.services import ProductApplicationService
 from domain import Product
 from infra.db.repositories import ProductRepositoryFactory
+from api.schemas import ProductCreateInputSchema, ProductUpdateInputSchema
 
 def get_service() -> ProductApplicationService:
     return ProductApplicationService(ProductRepositoryFactory.create())
@@ -24,12 +25,12 @@ class ProductRouter:
         return await self.service.get_product_by_id(id)
 
     @product_router.post("/", response_model=Product)
-    async def create_product(self, product: Product):
-        return await self.service.create_product(product)
+    async def create_product(self, product: ProductCreateInputSchema):
+        return await self.service.create_product(Product.model_validate(product.model_dump()))
 
     @product_router.put("/{id}", response_model=Product)
-    async def update_product(self, product: Product):
-        return await self.service.update_product(product)
+    async def update_product(self, product: ProductUpdateInputSchema):
+        return await self.service.update_product(Product.model_validate(product.model_dump()))
 
     @product_router.delete("/{id}", response_model=None, status_code=HTTP_204_NO_CONTENT)
     async def delete_product(self, id: UUID):

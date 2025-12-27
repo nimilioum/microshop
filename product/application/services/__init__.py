@@ -1,1 +1,2 @@
 from .product_service import ProductApplicationService
+from .category_service import CategoryApplicationService
