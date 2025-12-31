@@ -1,0 +1,20 @@
+[project]
+name = "customer"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "alembic>=1.17.2",
+    "fastapi-restful[all]>=0.6.0",
+    "fastapi[standard]>=0.128.0",
+    "microshop-lib",
+    "psycopg[binary]>=3.3.2",
+    "pydantic>=2.12.5",
+]
+
+[tool.setuptools.package-dir]
+"" = "src"
+
+[tool.uv.sources]
+microshop-lib = { path = "../lib" }
